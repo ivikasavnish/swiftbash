@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include QUICKSTART.md
+include REFERENCE.md
+include LAYOUT.md
+include ENHANCEMENTS.md
+include BUGFIX.md
+recursive-include examples *.sh

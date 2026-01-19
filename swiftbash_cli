@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""
+SwiftBash - Command-line wrapper for the Bash IDE
+"""
+
+import sys
+import os
+import argparse
+import subprocess
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='SwiftBash IDE - Debug and develop Bash scripts with ease',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog='''
+Examples:
+  swiftbash                    # Start with empty script
+  swiftbash script.sh          # Edit existing script
+  swiftbash -c "echo hello"    # Evaluate command
+  swiftbash -l script.sh       # Lint/check script
+  swiftbash -e script.sh       # Execute with line-by-line trace
+        '''
+    )
+    
+    parser.add_argument('file', nargs='?', help='Bash script file to edit')
+    parser.add_argument('-c', '--command', help='Execute command and exit')
+    parser.add_argument('-l', '--lint', action='store_true', help='Lint script with shellcheck')
+    parser.add_argument('-e', '--execute', action='store_true', help='Execute with trace')
+    parser.add_argument('-d', '--debug', action='store_true', help='Debug mode with bashdb')
+    parser.add_argument('--version', action='version', version='SwiftBash 1.0.0')
+    
+    args = parser.parse_args()
+    
+    # Get script directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    ide_path = os.path.join(script_dir, 'bash_ide.py')
+    
+    # Handle different modes
+    if args.command:
+        # Execute command directly
+        result = subprocess.run(['bash', '-c', args.command], capture_output=False)
+        sys.exit(result.returncode)
+    
+    elif args.lint:
+        if not args.file:
+            print("Error: --lint requires a file argument", file=sys.stderr)
+            sys.exit(1)
+        
+        # Check with shellcheck if available
+        try:
+            result = subprocess.run(['shellcheck', args.file])
+            sys.exit(result.returncode)
+        except FileNotFoundError:
+            print("shellcheck not found, using bash -n", file=sys.stderr)
+            result = subprocess.run(['bash', '-n', args.file])
+            sys.exit(result.returncode)
+    
+    elif args.execute:
+        if not args.file:
+            print("Error: --execute requires a file argument", file=sys.stderr)
+            sys.exit(1)
+        
+        # Execute with trace
+        result = subprocess.run(['bash', '-x', args.file])
+        sys.exit(result.returncode)
+    
+    elif args.debug:
+        if not args.file:
+            print("Error: --debug requires a file argument", file=sys.stderr)
+            sys.exit(1)
+        
+        # Try bashdb if available
+        try:
+            result = subprocess.run(['bashdb', args.file])
+            sys.exit(result.returncode)
+        except FileNotFoundError:
+            print("bashdb not found, using bash -x", file=sys.stderr)
+            result = subprocess.run(['bash', '-x', args.file])
+            sys.exit(result.returncode)
+    
+    else:
+        # Launch IDE
+        cmd = ['python3', ide_path]
+        if args.file:
+            cmd.append(args.file)
+        
+        result = subprocess.run(cmd)
+        sys.exit(result.returncode)
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiftbash"
+version = "1.0.0"
+description = "A visual, interactive Bash IDE with line-by-line evaluation and variable tracking"
+readme = "README.md"
+requires-python = ">=3.6"
+license = {text = "MIT"}
+authors = [
+    {name = "SwiftBash Contributors"}
+]
+keywords = ["bash", "shell", "ide", "editor", "debugger", "terminal", "curses"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Operating System :: Unix",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Shells",
+    "Topic :: Terminals",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/swiftbash"
+Documentation = "https://github.com/yourusername/swiftbash#readme"
+Repository = "https://github.com/yourusername/swiftbash"
+"Bug Tracker" = "https://github.com/yourusername/swiftbash/issues"
+
+[project.scripts]
+swiftbash = "swiftbash.bash_ide:main"
+
+[tool.setuptools]
+packages = ["swiftbash"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+swiftbash = ["examples/*.sh"]
