@@ -36,10 +36,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/swiftbash"
-Documentation = "https://github.com/yourusername/swiftbash#readme"
-Repository = "https://github.com/yourusername/swiftbash"
-"Bug Tracker" = "https://github.com/yourusername/swiftbash/issues"
+Homepage = "https://github.com/ivikasavnish/swiftbash"
+Documentation = "https://github.com/ivikasavnish/swiftbash#readme"
+Repository = "https://github.com/ivikasavnish/swiftbash"
+"Bug Tracker" = "https://github.com/ivikasavnish/swiftbash/issues"
 
 [project.scripts]
 swiftbash = "swiftbash.bash_ide:main"

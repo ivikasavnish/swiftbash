@@ -11,7 +11,7 @@ setup(
     description="A visual, interactive Bash IDE with line-by-line evaluation and variable tracking",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/swiftbash",
+    url="https://github.com/ivikasavnish/swiftbash",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -48,8 +48,8 @@ setup(
     },
     keywords="bash shell ide editor debugger terminal curses development",
     project_urls={
-        "Bug Reports": "https://github.com/yourusername/swiftbash/issues",
-        "Source": "https://github.com/yourusername/swiftbash",
-        "Documentation": "https://github.com/yourusername/swiftbash#readme",
+        "Bug Reports": "https://github.com/ivikasavnish/swiftbash/issues",
+        "Source": "https://github.com/ivikasavnish/swiftbash",
+        "Documentation": "https://github.com/ivikasavnish/swiftbash#readme",
     },
 )
