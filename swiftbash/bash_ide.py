@@ -828,7 +828,7 @@ class BashEditor:
         return True
 
 def main(stdscr):
-    """Main entry point"""
+    """Main entry point for curses wrapper"""
     editor = BashEditor(stdscr)
     
     import sys
@@ -836,6 +836,10 @@ def main(stdscr):
         editor.load_file(sys.argv[1])
     
     editor.run()
+
+def cli_main():
+    """CLI entry point for pip installation"""
+    curses.wrapper(main)
 
 if __name__ == "__main__":
     curses.wrapper(main)

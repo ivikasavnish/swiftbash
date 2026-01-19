@@ -42,7 +42,7 @@ Repository = "https://github.com/ivikasavnish/swiftbash"
 "Bug Tracker" = "https://github.com/ivikasavnish/swiftbash/issues"
 
 [project.scripts]
-swiftbash = "swiftbash.bash_ide:main"
+swiftbash = "swiftbash.bash_ide:cli_main"
 
 [tool.setuptools]
 packages = ["swiftbash"]

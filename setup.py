@@ -39,7 +39,7 @@ setup(
     install_requires=[],
     entry_points={
         "console_scripts": [
-            "swiftbash=swiftbash.bash_ide:main",
+            "swiftbash=swiftbash.bash_ide:cli_main",
         ],
     },
     include_package_data=True,

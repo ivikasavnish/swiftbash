@@ -12,6 +12,6 @@ Features:
 __version__ = "1.0.0"
 __author__ = "SwiftBash Contributors"
 
-from .bash_ide import main
+from .bash_ide import cli_main as main
 
 __all__ = ['main']

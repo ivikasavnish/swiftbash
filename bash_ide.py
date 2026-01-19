@@ -319,29 +319,41 @@ class BashEditor:
         modified_text = " [+] " if self.modified else " "
         pos_text = f" {self.cursor_y + 1}:{self.cursor_x + 1} "
         
-        self.stdscr.addstr(status_y, 0, " " * max_x, curses.color_pair(8))
-        self.stdscr.addstr(status_y, 0, mode_text, curses.color_pair(8) | curses.A_BOLD)
-        self.stdscr.addstr(status_y, len(mode_text), file_text, curses.color_pair(8))
-        self.stdscr.addstr(status_y, max_x - len(pos_text) - len(modified_text), 
-                          modified_text, curses.color_pair(8))
-        self.stdscr.addstr(status_y, max_x - len(pos_text), pos_text, curses.color_pair(8))
+        try:
+            self.stdscr.addstr(status_y, 0, " " * (max_x - 1), curses.color_pair(8))
+            self.stdscr.addstr(status_y, 0, mode_text, curses.color_pair(8) | curses.A_BOLD)
+            self.stdscr.addstr(status_y, len(mode_text), file_text[:max_x - len(mode_text) - 1], curses.color_pair(8))
+            self.stdscr.addstr(status_y, max_x - len(pos_text) - len(modified_text),
+                              modified_text, curses.color_pair(8))
+            self.stdscr.addstr(status_y, max_x - len(pos_text), pos_text[:max_x - 1], curses.color_pair(8))
+        except curses.error:
+            pass
         
         # Help bar
         help_y = max_y - 2
         help_text = "^X=Exit ^S=Save ^E=Eval-Line ^B=Eval-Block ^A=Eval-All ^H=Help ^R=Run-Full"
-        self.stdscr.addstr(help_y, 0, help_text[:max_x-1], curses.color_pair(7))
+        try:
+            self.stdscr.addstr(help_y, 0, help_text[:max_x-1], curses.color_pair(7))
+        except curses.error:
+            pass
         
         # Output/help area
         output_y = max_y - 1
         if self.mode == "HELP":
             word = self.get_current_word()
-            help_text = self.get_help_text(word)
-            self.stdscr.addstr(output_y, 0, help_text[:max_x-1], curses.color_pair(2))
+            help_text = self.get_help_text(word).replace('\n', ' ')[:max_x-1]
+            try:
+                self.stdscr.addstr(output_y, 0, help_text, curses.color_pair(2))
+            except curses.error:
+                pass
         elif self.cursor_y in self.eval_results:
             result = self.eval_results[self.cursor_y]
-            output = (result.output or result.error)[:max_x-1]
+            output = (result.output or result.error).replace('\n', ' ').replace('\r', '')[:max_x-1]
             color = curses.color_pair(9) if result.success else curses.color_pair(4)
-            self.stdscr.addstr(output_y, 0, output, color)
+            try:
+                self.stdscr.addstr(output_y, 0, output, color)
+            except curses.error:
+                pass  # Ignore errors writing to last line
         
         # Position cursor
         screen_y = self.cursor_y - self.scroll_offset
@@ -575,4 +587,18 @@ def main(stdscr):
     editor.run()
 
 if __name__ == "__main__":
+    import sys
+
+    # Check if running in an interactive terminal
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        print("Error: SwiftBash IDE requires an interactive terminal.", file=sys.stderr)
+        print("", file=sys.stderr)
+        print("Alternative options:", file=sys.stderr)
+        print("  swiftbash_cli -e <file>    Execute script with trace output", file=sys.stderr)
+        print("  swiftbash_cli -l <file>    Lint/check script with shellcheck", file=sys.stderr)
+        print("  swiftbash_cli -c 'cmd'     Execute a command directly", file=sys.stderr)
+        print("", file=sys.stderr)
+        print("To use the full IDE, run from an interactive terminal.", file=sys.stderr)
+        sys.exit(1)
+
     curses.wrapper(main)
